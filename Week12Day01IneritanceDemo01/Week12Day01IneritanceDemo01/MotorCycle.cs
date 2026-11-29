@@ -20,5 +20,12 @@ namespace Week12Day01IneritanceDemo01
             Console.WriteLine("Motor Cycle performing a wheelie");
         }
 
+        public new void Start()
+        {
+            //base.Start();
+            Console.WriteLine("MotorCycle Engine started");
+
+        }
+
     }
 }

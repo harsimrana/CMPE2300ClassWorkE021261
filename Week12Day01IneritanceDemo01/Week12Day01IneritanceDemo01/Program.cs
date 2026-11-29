@@ -82,15 +82,225 @@ namespace Week12Day01IneritanceDemo01
             // This is because C# does not gurantee that the parent class's static CTOR will execute before the child's class
             // Static CTOR
             // But when we create a CAR, the instance CTOR of Vehicle [base class] always executes before the instance CTOR of CAR
-            
+
             // VERY IMPORTANT POINT
             // Static CTOR are not inherited. Every class maintains its own type initialization.
-            
+
             //VERY VERY IMPORTANT
             // Can a child class access static members of the parent class???
-            // Yes, accessible [public, protected] static members are inherited, even though static CTORs themselves are not
+            // YES, accessible [public, protected] static members are inherited, even though static CTORs themselves are not
 
 
+
+            // Week 13 Day 03: 27.11.2026 : Method Hiding using new | Upcasting |  RTTI
+
+
+
+            Car myCar1 = new Car();
+
+            myCar.Brand = "Toyota";
+            myCar.Speed = 120;
+            myCar.NumberOfDoors = 4;
+
+            Console.WriteLine($" Car Information : {myCar.Brand} | {myCar.Speed} | {myCar.NumberOfDoors} ");
+
+            myCar.Start();
+
+            MotorCycle bike1 = new MotorCycle();
+
+            bike1.Start();
+
+            // Upcating:
+            /* IS _ A 
+             * Car IS - A Vehicle. 
+             * Can I store a Car object in a vehicle reference vehicle? 
+             */
+
+            Car mycar2 = new Car();
+
+            Vehicle myvehicle2 = mycar2;  // YES
+
+            mycar2.Brand = "Toyota";
+            myvehicle2.Brand = "HONDA";
+
+            Console.WriteLine(mycar2.Brand);
+            Console.WriteLine(myvehicle2.Brand);
+            // Both are references points to the same object
+
+            mycar2.OpenTrunk();     // valid
+            myvehicle2.Start();     // Valid 
+            myvehicle2.Stop();      // valid
+                                    //myvehicle2.OpenTrunk(); // Not VALID  WHY???
+
+            // UPCASTING does not remove any functionaloty from the actual object. It only limits what we can directly access
+            // through that reference.
+
+            /* Reference Type vs Actual object type
+             * 
+             * 
+             */
+            mycar2.Start();
+            myvehicle2.Start();  // IMPORTANT 
+
+            // C# is going to decide method based on the reference type, COMPITE TIME TYPE
+            // It is not selecting method based on the actual object type
+
+            Vehicle v1 = new Car();
+
+            Vehicle v2 = new MotorCycle();
+
+            v1.Start();  // valid
+            v2.Start();
+
+
+            // 
+
+            List<Car> cars = new List<Car>();
+            List<MotorCycle> bikes = new List<MotorCycle>();
+
+            // I need separate collections
+            // eveyone on of these objects IS-A Vehicle, can we maintain just one collection ?? YES
+            // 
+
+            List <Vehicle> myvehicles= new List<Vehicle>();  // maintaining all vehicle in one collection
+
+            Car myCar4 = new Car("Totota", 120, 4);
+
+            MotorCycle motorCycle4 = new MotorCycle();
+            
+            motorCycle4.Brand = "Yamaha";
+            motorCycle4.Speed = 90;
+
+            Vehicle generalVehicle = new Vehicle("Generic", 60);
+
+            // following is possible because of implicit upcasting
+            myvehicles.Add(myCar4);
+            myvehicles.Add(motorCycle4);
+            myvehicles.Add(generalVehicle);
+
+
+            foreach (Vehicle v in myvehicles)
+            {
+                Console.WriteLine($"{v.Brand} | {v.Speed}");
+            }
+
+            // PROBLEM
+            foreach (Vehicle v in myvehicles)
+            {
+                v.Start();  // all vehicle started
+                            // 
+                            // Can we somehow check the actual object type while program is running?
+                            // YES - RTTI 
+                            // Runtime Type Identification 
+                            // It will allow us to test the type of an object during program executing
+            }
+                Vehicle v5 = new Car();
+
+                // Several methods : GetType() 
+                Console.WriteLine(v5.GetType());
+                Console.WriteLine(v5.GetType().Name);
+                //1.
+                if (v5.GetType() == typeof(Car))
+                {
+                    //v5.OpenTrunk();  // Still not possible   
+                }
+                //2.
+                // using is operator 
+                Console.WriteLine(v5 is Car);           // T
+                Console.WriteLine(v5 is MotorCycle);    // F
+                Console.WriteLine(v5 is Vehicle);       // T   IS-A
+
+                if (v5 is Car)
+                {
+                    Console.WriteLine("We have a Car Object");
+                    //v5.OpenTrunk(); // Still not possible 
+                }
+
+                // 3. 
+                // using as Operator - WINNER
+                // as will try to convert and returns either a compatible reference or NULL
+
+                Car c = v5 as Car;  // Trying to convert v5 reference variable of Vehicle type to Car
+
+                if (c != null)
+                {
+                    c.Start();
+                    c.OpenTrunk();
+                }
+
+                Vehicle v6 = new Car();
+
+            // UNCOMMENT to check that
+
+            //MotorCycle m = (MotorCycle) v6;  // IS it going to Work??
+            // Will throw an InvalidCastException at  runtime
+
+
+            // Come back to collection problem
+
+            foreach (Vehicle v in myvehicles)
+            {
+                if (v is Car c1)
+                {
+                    c1.Start();
+                    c1.OpenTrunk();
+                }
+                else if (v is MotorCycle m)
+                {
+                    m.Start();
+                    m.PopWheelie();
+                }
+                else
+                {
+                    v.Start();
+                }
+                            
+            }
+
+            ElectricCar tesla = new ElectricCar();
+            tesla.Brand = "Tesla";
+            tesla.Speed = 100;
+            tesla.NumberOfDoors = 4;
+
+            tesla.Start();
+            tesla.OpenTrunk();
+            tesla.Charge();
+
+            // add it into collection
+
+            myvehicles.Add(tesla);
+
+
+            // print all vehicles again
+
+            foreach (Vehicle v in myvehicles)
+            {
+                // Whenever dealing with multi level inheritance hierarchy and using if else for 
+                // type check , we shoulc check the most specilied derived class FIRST
+                // then you should move towards the more general base classes
+
+
+                if (v is ElectricCar ec)  // Order of condition does matter
+                {
+                    ec.Start();
+                }
+                else if (v is Car c1)
+                {
+                    c1.Start();
+                    c1.OpenTrunk();
+                }
+                
+                else if (v is MotorCycle m)
+                {
+                    m.Start();
+                    m.PopWheelie();
+                }
+                else
+                {
+                    v.Start();
+                }
+
+            }
 
         }
     }

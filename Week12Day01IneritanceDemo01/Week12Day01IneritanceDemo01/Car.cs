@@ -47,5 +47,11 @@ namespace Week12Day01IneritanceDemo01
             Console.WriteLine("Car Trunk opened");
         }
 
+        public new void Start()   // new keyword makes our intention clear. We have not deleted the orinial method.
+        {
+            //base.Start();    // Parent class version of same method
+            Console.WriteLine("Car Engine started");
+
+        }
     }
 }

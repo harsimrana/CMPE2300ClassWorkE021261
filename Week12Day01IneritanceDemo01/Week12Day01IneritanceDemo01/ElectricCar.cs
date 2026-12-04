@@ -10,18 +10,39 @@ namespace Week12Day01IneritanceDemo01
     {
         public int BatteryLevel { get; set; }
 
+
+        public override bool NeedsService
+        {
+            get
+            {
+                if (_distanceTravelled > 20000)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+        }
         public ElectricCar()
         {
             BatteryLevel = 100;
             Console.WriteLine("Electric Car CTRO is called");
         }
 
-        public new void Start()
+        //public new void Start()
+        //{
+        //    Console.WriteLine("Electric Motor started ");
+
+        //}
+
+        public override void Start()
         {
             Console.WriteLine("Electric Motor started ");
 
         }
-
         public void Charge()
         {
             BatteryLevel = 100;

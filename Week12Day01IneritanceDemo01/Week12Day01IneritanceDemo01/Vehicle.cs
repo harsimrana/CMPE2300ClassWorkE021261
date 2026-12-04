@@ -10,10 +10,25 @@ namespace Week12Day01IneritanceDemo01
     {
         public static int TotalVehicles;
 
+        // Good example of protected member only inside the derived class not outside that.
+        protected int _distanceTravelled;
         public string Brand { get; set; }
 
         public int Speed { get; set; }
 
+        // True for properties as well
+        public virtual bool NeedsService
+        {
+            get { if (_distanceTravelled > 10000)
+                {
+                    return true;
+                }
+                else {
+                    return false;
+                }
+            }
+
+        }
         // CTOR
         public Vehicle()
         {
@@ -38,8 +53,8 @@ namespace Week12Day01IneritanceDemo01
             Console.WriteLine("Vehicle Static CTOR  is called");
         }
 
-
-        public void Start()
+        // Make it virtual 
+        public virtual void Start()
         {
             Console.WriteLine("Vehicle started");
 

@@ -15,6 +15,22 @@ namespace Week12Day01IneritanceDemo01
 
         public int NumberOfDoors { get; set; }
 
+        public override bool NeedsService
+        {
+            get
+            {
+                if (_distanceTravelled > 5000)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+
+        }
+
         public Car()
         {
             TotalCars++;
@@ -47,7 +63,14 @@ namespace Week12Day01IneritanceDemo01
             Console.WriteLine("Car Trunk opened");
         }
 
-        public new void Start()   // new keyword makes our intention clear. We have not deleted the orinial method.
+        //public new void Start()   // new keyword makes our intention clear. We have not deleted the orinial method.
+        //{
+        //    //base.Start();    // Parent class version of same method
+        //    Console.WriteLine("Car Engine started");
+
+        //}
+
+        public override void Start()   // new keyword makes our intention clear. We have not deleted the orinial method.
         {
             //base.Start();    // Parent class version of same method
             Console.WriteLine("Car Engine started");

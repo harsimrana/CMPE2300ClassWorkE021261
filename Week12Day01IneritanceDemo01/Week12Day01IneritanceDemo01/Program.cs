@@ -302,6 +302,20 @@ namespace Week12Day01IneritanceDemo01
 
             }
 
+
+
+            // Week 14: Day 01 : Effective way to solve the problem we faced week/ ICA 12
+            // virtual and override
+
+            foreach (Vehicle v in myvehicles)
+            {
+                // Scalable    
+                v.Start();
+                
+
+            }
+
+
         }
     }
 }

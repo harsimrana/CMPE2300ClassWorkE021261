@@ -33,7 +33,7 @@ namespace Week12Day01IneritanceDemo01
             Car myCar = new Car();
 
             myCar.Brand = "Toyota";
-            myCar.Speed = 120;
+            //myCar.Speed = 120;
             myCar.NumberOfDoors = 4;
 
             Console.WriteLine($" Car Information : {myCar.Brand} | {myCar.Speed} | {myCar.NumberOfDoors} ");
@@ -171,12 +171,12 @@ namespace Week12Day01IneritanceDemo01
             motorCycle4.Brand = "Yamaha";
             motorCycle4.Speed = 90;
 
-            Vehicle generalVehicle = new Vehicle("Generic", 60);
+            //Vehicle generalVehicle = new Vehicle("Generic", 60);
 
             // following is possible because of implicit upcasting
             myvehicles.Add(myCar4);
             myvehicles.Add(motorCycle4);
-            myvehicles.Add(generalVehicle);
+            //myvehicles.Add(generalVehicle);
 
 
             foreach (Vehicle v in myvehicles)
@@ -314,6 +314,14 @@ namespace Week12Day01IneritanceDemo01
                 
 
             }
+
+            // Week 14 Day 03: Abstract Classes/ Method/ Properties
+            // Sealed classes and methods/ properties  
+            // NVI - NON - Virtual Interface pattern
+            // Will cover following on TUESDAY 
+            // Interface
+            // Abstract vs Interface
+
 
 
         }

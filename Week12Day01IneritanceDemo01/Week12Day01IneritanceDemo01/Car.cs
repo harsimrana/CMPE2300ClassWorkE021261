@@ -70,11 +70,35 @@ namespace Week12Day01IneritanceDemo01
 
         //}
 
-        public override void Start()   // new keyword makes our intention clear. We have not deleted the orinial method.
-        {
-            //base.Start();    // Parent class version of same method
-            Console.WriteLine("Car Engine started");
+        // Try to UNCOMMENT THE FOLLOWING LINE to check for sealed Methods
+        //public sealed override void Start()   // new keyword makes our intention clear. We have not deleted the orinial method.
+        //public override void Start()
+        //{
+        //    base.Start();    // Parent class version of same method
+        //    Console.WriteLine("Car Engine started");
 
+        //}
+        protected override void StartEngine()
+        {
+            Console.WriteLine("Car Engine started");
         }
+
+        // Test it by commenting out start method defination here
+        // What happens if a derived class does not implement an abstract method? ERROR
     }
 }
+
+/*  new                :  Hide an inherited member
+ *   
+ *  virtual            : allow derived classed to override  
+ *  
+ *  override           : override an inherited virtual member
+ *  
+ *  abstract           : Requires a Concrete implementation
+ *  
+ *  sealed override    : prevent further overriding - METHOD / Property
+ *  
+ *  sealed class       : prevent further inheritance 
+ * 
+ * 
+ */

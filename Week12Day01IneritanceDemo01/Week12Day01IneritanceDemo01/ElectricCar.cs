@@ -5,8 +5,10 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Week12Day01IneritanceDemo01
-{
-    internal class ElectricCar: Car
+{ 
+    // Notice the keyword sealed here
+    // It will prevent further inheritance
+    internal sealed class ElectricCar: Car
     {
         public int BatteryLevel { get; set; }
 
@@ -38,11 +40,17 @@ namespace Week12Day01IneritanceDemo01
 
         //}
 
-        public override void Start()
-        {
-            Console.WriteLine("Electric Motor started ");
+        //public override void Start()
+        //{
+        //    Console.WriteLine("Electric Motor started ");
 
+        //}
+
+        protected override void StartEngine()
+        {
+            Console.WriteLine("ElectricCar Engine started");
         }
+
         public void Charge()
         {
             BatteryLevel = 100;

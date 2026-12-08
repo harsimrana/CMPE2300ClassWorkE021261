@@ -10,6 +10,14 @@ namespace Week12Day01IneritanceDemo01
     {
         public bool HasSideCar { get; set; }
 
+        public override bool NeedsService
+        {
+            get
+            {
+                return _distanceTravelled >= 100;
+            }
+        }
+
         public MotorCycle()
         {
             Console.WriteLine("MotorCycle CTOR is called");
@@ -27,11 +35,16 @@ namespace Week12Day01IneritanceDemo01
 
         //}
 
-        public void Start()
-        {
-            //base.Start();
-            Console.WriteLine("MotorCycle Engine started");
+        //public override void Start()
+        //{
+        //    //base.Start();
+        //    Console.WriteLine("MotorCycle Engine started");
 
+        //}
+
+        protected override void StartEngine()
+        {
+            Console.WriteLine("MotorCycle Engine started");
         }
     }
 }

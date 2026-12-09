@@ -8,7 +8,7 @@ namespace Week12Day01IneritanceDemo01
 { 
     // Notice the keyword sealed here
     // It will prevent further inheritance
-    internal sealed class ElectricCar: Car
+    internal sealed class ElectricCar: Car, IChargable, INavigable  // class should be the first one
     {
         public int BatteryLevel { get; set; }
 
@@ -30,6 +30,7 @@ namespace Week12Day01IneritanceDemo01
         }
         public ElectricCar()
         {
+            Brand = "Tesala";
             BatteryLevel = 100;
             Console.WriteLine("Electric Car CTRO is called");
         }
@@ -54,7 +55,12 @@ namespace Week12Day01IneritanceDemo01
         public void Charge()
         {
             BatteryLevel = 100;
-            Console.WriteLine("Battery fully charged");
+            Console.WriteLine($" {Brand} Battery fully charged");
+        }
+
+        public void Navigate(string destination)
+        {
+            Console.WriteLine($"Navigate to {destination}");
         }
     }
 }

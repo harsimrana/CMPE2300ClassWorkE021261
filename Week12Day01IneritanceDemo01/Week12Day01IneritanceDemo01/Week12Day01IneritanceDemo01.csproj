@@ -45,6 +45,9 @@
   <ItemGroup>
     <Compile Include="Car.cs" />
     <Compile Include="ElectricCar.cs" />
+    <Compile Include="IChargable.cs" />
+    <Compile Include="INavigable.cs" />
+    <Compile Include="MobilePhone.cs" />
     <Compile Include="MotorCycle.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -88,7 +88,7 @@ namespace Week12Day01IneritanceDemo01
     }
 }
 
-/*  new                :  Hide an inherited member
+/*  new                : Hide an inherited member
  *   
  *  virtual            : allow derived classed to override  
  *  

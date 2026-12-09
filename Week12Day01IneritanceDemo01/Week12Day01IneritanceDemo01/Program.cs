@@ -323,7 +323,46 @@ namespace Week12Day01IneritanceDemo01
             // Abstract vs Interface
 
 
+            // Week 15 Day 01 : Interface
+            // Like a contract 
+            // by implementing contract, a class agrees that it will provide the functionality 
+            // but you implement multiple interfaces 
 
+            // IChargable device = new IChargable(); // NOT allowed
+            ElectricCar teslcar1 = new ElectricCar();
+
+
+            IChargable tesla1 = teslcar1;
+
+            //IChargable tesla2 = new ElectricCar();
+
+            //ElectricCar teslaEleCar = tesla2;
+
+            tesla1.Charge(); // It will work fine
+
+            //tesla1.StartEngine(); // Not possible
+
+
+            IChargable device2 = new MobilePhone();
+
+            device2.Charge();
+
+            // Collection of unrealted objects
+            List<IChargable> devices = new List<IChargable>();
+
+            devices.Add(tesla1);
+            devices.Add(device2);
+
+            foreach (IChargable device in devices)
+            {
+                device.Charge();  // NOT going to deal with RTTI 
+            }
+
+            //INavigable teslaNavigable = tesla1;
+            teslcar1.Navigate("Downtown: Friday dance ");
+
+
+            // difference between abstract  class and interface 
         }
     }
 }
